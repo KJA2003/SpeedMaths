@@ -363,9 +363,24 @@ mathlete_used_practice  '1' once the player has used Practice (survey hidden fie
 mathlete_survey_done    survey id the player has completed (once-per-user dedup)
 ```
 
-> The survey also *reads* (never writes) shared same-origin nerdle keys —
-> `statsState` (classic stats), `lbl_token` (login), `lastPlayed` (cross-game
-> recency) — for its hidden fields.
+> The survey also *reads* shared same-origin nerdle keys — `statsState` (classic
+> stats), `lbl_token` (login), `lastPlayed` (cross-game recency) — for its hidden
+> fields. Mathlete *writes* one of them: finishing the Daily sets
+> `lastPlayed.mathlete` to the UTC date, as every game does, so menus on
+> nerdlegame.com tick Mathlete as played today and the recommender knows it.
+
+### Menu
+
+The hamburger is the nerdleverse menu (concept D), a vanilla-JS port of the React
+menu in crossnerdle and maffdoku (`src/lib/nerdleverse-menu`, as of 26 Nov 2026
+13:59). Mathlete has no build step, so changes there are ported here by hand. It
+reads `nerdleverse-games.json` (`sections[]`), `affinity.json` (For you),
+`menu-promos.json` and `promos/*.html` from `www.nerdlegame.com/menu-config/`.
+Mathlete's own parts: the level panel (Daily / Practice / Train / Learn, which press
+the tabs), the rail items, and a reduced search (games, levels and menu items, no FAQ
+answers). Its GA events (`menu_open`, `menu_dismiss`, `menu_click`, `level_select`,
+`outbound_partner_click`, all `menu_design: 'd'`) go through the page's gtag,
+because Mathlete's copy of `nerdle-realtime.js` has no `nerdleTrack`.
 
 ---
 
@@ -378,7 +393,8 @@ Times are UK time (GMT). Add a line for each deploy. The live file's upload time
 
 | Deployed | What |
 |---|---|
-| 2026-11-16 21:16 | **Current.** `question_log` answers sent as one insert per game, not one per answer (Supabase Disk IO warnings). |
+| 2026-11-26 TIME | **Current.** New nerdleverse menu (ported from crossnerdle), stopwatch logo in the header, Daily writes `lastPlayed.mathlete`. |
+| 2026-11-16 21:16 | `question_log` answers sent as one insert per game, not one per answer (Supabase Disk IO warnings). |
 | 2026-10-31 21:07 | Daily page rework, Practice/Train tabs, Daily answers logged to the skill model and `question_log`, new Daily leaderboard rules. |
 | 2026-10-31 18:33 | Daily is the default landing page for everyone; practice-mode links. |
 | 2026-10-31 18:22 | Launch announcement (what's-new card for existing players). |

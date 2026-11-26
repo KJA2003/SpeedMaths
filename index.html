@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://nerdlegame.com/logo192.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nerdlegame.com/mathlete">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Quicksand:wght@500;600;700&family=Barlow:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Quicksand:wght@500;600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 
 <!-- Ads: same lngtd config as maffdoku; page identifier = mathlete.
      Loaded in production only — running live auctions locally injects ad
@@ -323,6 +323,7 @@ body { background: var(--bg); color: var(--text); }
   font-size: 1.55rem; letter-spacing: -0.5px;
 }
 .brand-mark .m-word { color: var(--brand); }
+.brand-icon { width: 1.05em; height: 1.05em; vertical-align: -0.17em; margin-right: 0.22em; }
 .brand-mark .m-dot { color: var(--faint); font-family: 'Times New Roman', serif; }
 .brand-sub {
   font-family: 'Roboto Mono', monospace; font-size: 0.6rem; letter-spacing: 1px;
@@ -411,79 +412,6 @@ body { background: var(--bg); color: var(--text); }
 #alltime-banner, #welcome-banner, #learn-info-view > div, #learn-map-view,
 [id^="learn-"] .theme-surface { background: var(--surface) !important; border-color: var(--border) !important; }
 #name-modal input, #skip-modal input { color: var(--text) !important; border-bottom-color: var(--accent) !important; }
-
-/* ===== Nerdleverse menu (left slide-in drawer) ===== */
-.menu-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998;
-  opacity: 0; visibility: hidden; transition: opacity 0.2s ease;
-}
-.menu-overlay.open { opacity: 1; visibility: visible; }
-.menu-panel {
-  position: fixed; top: 0; left: 0; bottom: 0; width: 380px; max-width: 88%;
-  background: var(--bg); color: var(--text); z-index: 9999;
-  transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.16,1,0.3,1);
-  overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px 20px 48px;
-  box-shadow: 2px 0 24px rgba(0,0,0,0.18);
-}
-.menu-panel.open { transform: translateX(0); }
-.menu-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.menu-brand {
-  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.4rem;
-  letter-spacing: -0.5px; color: var(--brand); text-decoration: none;
-}
-.menu-brand .m-dot { color: var(--faint); font-family: 'Times New Roman', serif; }
-.menu-close { background: none; border: none; cursor: pointer; color: var(--text); padding: 4px; }
-.menu-item {
-  display: flex; align-items: center; gap: 12px; padding: 11px 6px; cursor: pointer;
-  color: var(--text); font-size: 0.8rem; text-decoration: none; border-radius: 8px;
-  font-family: 'Roboto Mono', monospace;
-}
-.menu-item:hover { background: var(--track); }
-.menu-item .mi-ico { width: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
-.menu-item .mi-ico img { display: block; border-radius: 4px; }
-.menu-divider { height: 1px; background: var(--border); margin: 10px 0; }
-.menu-section-title {
-  font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.95rem;
-  color: var(--text); margin: 18px 0 2px;
-}
-.menu-group-title {
-  font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--muted); margin: 14px 0 4px;
-}
-.menu-games { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-.menu-game {
-  display: flex; align-items: center; gap: 9px; padding: 7px 6px; border-radius: 8px;
-  text-decoration: none; color: var(--text);
-}
-.menu-game:hover { background: var(--track); }
-.menu-game img {
-  width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;
-}
-.menu-game-name {
-  font-size: 0.7rem; font-family: 'Quicksand', sans-serif; font-weight: 600;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-
-/* Menu top-section tiles (two-column) */
-.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
-.menu-tile {
-  display: flex; align-items: center; gap: 9px; padding: 12px 10px; cursor: pointer;
-  color: var(--text); font-size: 0.78rem; text-decoration: none; border-radius: 8px;
-  background: var(--track); font-family: 'Roboto Mono', monospace;
-}
-.menu-tile:hover { background: var(--border); }
-.menu-tile .mi-ico { display: flex; align-items: center; font-size: 1rem; }
-.menu-tile .mi-ico img { display: block; border-radius: 4px; }
-.menu-game-glyph {
-  width: 26px; height: 26px; border-radius: 6px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 15px; background: var(--track); border: 1px solid var(--border);
-}
-.menu-privacy {
-  display: block; text-align: center; margin-top: 24px; padding-top: 16px;
-  border-top: 1px solid var(--border); font-size: 0.64rem; color: var(--muted); text-decoration: none;
-}
-.menu-privacy:hover { text-decoration: underline; }
 
 /* Locked-tab hint toast — positioned under the clicked tab by JS */
 #nav-hint {
@@ -3340,6 +3268,15 @@ function dailyAttemptedToday() {
   try { return localStorage.getItem('mathlete_daily_' + todayStr()) !== null; } catch(e) { return false; }
 }
 
+// What the nerdleverse menu shows about this player: its level panel and rail
+function mathleteMenuInfo() {
+  var cfg = getDailyConfig(todayStr());
+  var rec = null;
+  try { rec = JSON.parse(localStorage.getItem('mathlete_daily_' + todayStr()) || 'null'); } catch(e) {}
+  var played = loadData().games.length + dailyPlayCount();
+  return { played: played, trainLocked: played < 2, dailyDone: !!(rec && rec.done), diffLabel: cfg.diffLabel };
+}
+
 // The streak to show right now: 0 once it has lapsed, even if the saved number is higher.
 function currentStreak() {
   var s = loadStreak();
@@ -4392,6 +4329,13 @@ function trackDailyShare() { gaEvent('daily_share', dailyEventParams()); }
 // 'time' (the clock ran out), 'quit' (the Quit dialog) or 'abandoned' (refresh / closed tab).
 function commitDailyAttempt(reason) {
   saveDailyResult(_dailyScore, true);
+  // lastPlayed is every game's "played today" record ({"crossnerdle": "2026-11-26"}, UTC date).
+  // Games on nerdlegame.com read it for their menus' ticks and the recommender.
+  try {
+    var lp = JSON.parse(localStorage.getItem('lastPlayed') || '{}') || {};
+    lp.mathlete = new Date().toISOString().substring(0, 10);
+    localStorage.setItem('lastPlayed', JSON.stringify(lp));
+  } catch(e) {}
   updateFirstTimeState();
   if (_dailyScore >= 5) {
     var newStreak = updateStreak();
@@ -4703,6 +4647,7 @@ window.setHistN = setHistN;
 window.clearHistory = clearHistory;
 window.startPracticeFromResults = startPracticeFromResults;
 window.showPage = showPage;
+window.mathleteMenuInfo = mathleteMenuInfo;
 window.startPracticeSession = startPracticeSession;
 window.startMLPractice = startMLPractice;
 window.startSpecialisedPractice = startSpecialisedPractice;
@@ -4754,7 +4699,15 @@ window.addEventListener('hashchange', function() { if (wantsDaily()) showPage('d
   <button id="skip-btn" class="hdr-btn skip-header" onclick="skipQuestion()">Skip</button>
   <span class="header-spacer"></span>
   <a class="brand-block" href="https://www.nerdlegame.com" aria-label="Mathlete by nerdle">
-    <span class="brand-mark"><span class="m-word">mathlete</span><span class="m-dot">.</span></span>
+    <span class="brand-mark"><svg class="brand-icon" viewBox="0 0 100 100" aria-hidden="true"><!-- stopwatch logo, from nerdle-static assets/images/mathlete-icon.svg -->
+      <rect x="44" y="6" width="12" height="9" rx="2.5" fill="#bb6f9b" transform="rotate(-40 50 56)"/>
+      <rect x="44" y="6" width="12" height="9" rx="2.5" fill="#bb6f9b" transform="rotate(40 50 56)"/>
+      <circle cx="50" cy="56" r="37" fill="#fff" stroke="#bb6f9b" stroke-width="9"/>
+      <g stroke="#820458" fill="#820458" stroke-linecap="round" stroke-width="9">
+        <path d="M27 49 L43 65 M43 49 L27 65"/><path d="M53 57 H73"/>
+        <circle cx="63" cy="45" r="5.6" stroke="none"/><circle cx="63" cy="69" r="5.6" stroke="none"/>
+      </g>
+    </svg><span class="m-word">mathlete</span><span class="m-dot">.</span></span>
     <span class="brand-sub">nerdle brain training</span>
   </a>
 </header>
@@ -5327,29 +5280,6 @@ window.addEventListener('hashchange', function() { if (wantsDaily()) showPage('d
   </div>
 </div>
 
-<!-- ===== Nerdleverse menu (dynamic game list from shared JSON) ===== -->
-<div class="menu-overlay" id="menu-overlay"></div>
-<aside class="menu-panel" id="menu-panel" aria-label="Menu">
-  <div class="menu-head">
-    <a class="menu-brand" href="https://www.nerdlegame.com" aria-label="nerdle home"><span class="m-word">mathlete</span><span class="m-dot">.</span></a>
-    <button class="menu-close" aria-label="Close menu" onclick="closeMenu()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-    </button>
-  </div>
-
-  <div class="menu-grid">
-    <div class="menu-tile" role="button" tabindex="0" onclick="showPage('history');closeMenu();"><span class="mi-ico">📊</span> Statistics</div>
-    <div class="menu-tile" role="button" tabindex="0" onclick="shareMathlete();"><span class="mi-ico">🔗</span> Share</div>
-    <div class="menu-tile" role="button" tabindex="0" onclick="toggleTheme();"><span class="mi-ico">🌗</span> <span id="theme-toggle-label">Dark mode</span></div>
-    <a class="menu-tile" href="https://www.nerdlegame.com"><span class="mi-ico"><img src="https://nerdlegame.com/logo192.png" width="18" height="18" alt=""></span> nerdle HQ</a>
-  </div>
-
-  <div class="menu-section-title">nerdleverse games</div>
-  <div id="menu-games-host"><div class="menu-group-title">Loading games…</div></div>
-
-  <a class="menu-privacy" href="https://www.nerdlegame.com/privacy.html">Privacy policy</a>
-</aside>
-
 <script>
 // ===== Landing ghost-demo: a looping mock game inside the intro box =====
 // Only animates while the Play landing (config screen) is actually on-screen;
@@ -5434,108 +5364,833 @@ window.addEventListener('hashchange', function() { if (wantsDaily()) showPage('d
 </script>
 
 <script>
-// ===== Nerdleverse menu: fetch the shared game list and render it =====
+// ================================================================
+// NERDLEVERSE MENU (concept D)
+// A vanilla-JS port of the shared React menu in crossnerdle and maffdoku
+// (src/lib/nerdleverse-menu, crossnerdle commit of 26 Nov 2026 13:59), so
+// Mathlete's menu looks and reports the same as theirs. Mathlete has no build
+// step, so it can't use the React copy; changes there are ported here by hand.
+//
+// Shared with the other games, from www.nerdlegame.com/menu-config/:
+//   nerdleverse-games.json (games, sections[]), affinity.json (For you),
+//   menu-promos.json and promos/*.html (the card under For you).
+// Mathlete's own parts: the level panel (Daily / Practice / Train / Learn,
+// which switch tabs here rather than load a page), the rail items, and the
+// GA events going through the page's gtag when nerdle-realtime.js has no
+// nerdleTrack. Search is the reduced form: games, levels and menu items, no
+// FAQ answers (search-index.json is not loaded).
+// ================================================================
 (function(){
-  var GAMES_URL = 'https://www.nerdlegame.com/menu-config/nerdleverse-games.json';
-  var CACHE_KEY = 'nerdleverse-games-config';
-  var overlay, panel, host, gamesRendered = false;
+  var CONFIG = 'https://www.nerdlegame.com/menu-config/';
+  var GAME_ID = 'mathlete';
+  var QUICKSAND = "'Quicksand', sans-serif";
 
-  function openMenu(){
-    if (!overlay) return;
-    // Mid-game the hamburger routes through the Quit confirm — can't lose a game by accident.
-    if (document.documentElement.classList.contains('playing')) { if (window.askQuit) window.askQuit(); return; }
-    overlay.classList.add('open'); panel.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    if (window.updateThemeLabel) window.updateThemeLabel();
-    if (!gamesRendered) loadGames();
-  }
-  function closeMenu(){
-    if (!overlay) return;
-    overlay.classList.remove('open'); panel.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  window.openMenu = openMenu;
-  window.closeMenu = closeMenu;
+  /* ---------------------------------------------------------------- theme */
+  var LIGHT = {
+    dark: false, overlay: 'rgba(0,0,0,0.35)', surface: '#ffffff', surfaceRgb: '255, 255, 255',
+    rail: '#f1f3f9', line: '#ecdfe6', text: '#2c2c2c', heading: '#111111', muted: '#6b6b6b',
+    subtle: '#7a7a7a', faint: '#9a8fa0', resultHeading: '#a99aa4', card: '#ffffff',
+    cardBorder: '#ecdfe6', ink: '#820458', inkSoftBg: '#fdf3f9', optionBorder: '#ded3d8'
+  };
+  var DARK = {
+    dark: true, overlay: 'rgba(0,0,0,0.55)', surface: '#1f2937', surfaceRgb: '31, 41, 55',
+    rail: '#161e2b', line: '#374151', text: '#D7DADC', heading: '#f3f4f6', muted: '#9ca3af',
+    subtle: '#9ca3af', faint: '#9ca3af', resultHeading: '#9ca3af', card: '#273244',
+    cardBorder: '#374151', ink: '#e7a3cc', inkSoftBg: '#3a2433', optionBorder: '#4b5563'
+  };
+  // Sections alternate the two brand colours, so section order is load-bearing
+  var FAMILY_LIGHT = [{ tint: '#f8eef4', border: '#e3c3d5' }, { tint: '#edf4f2', border: '#c9ded8' }];
+  var FAMILY_DARK  = [{ tint: '#3a2433', border: '#5c3a51' }, { tint: '#233530', border: '#37574d' }];
 
-  window.shareMathlete = function(){
+  // Mathlete's theme: data-theme on <html>, else the system setting
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch(e) { return false; }
+  }
+
+  var MENU_CSS =
+    '.np-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box}' +
+    '.np-icon img,.np-icon>div{width:100%!important;height:100%!important}' +
+    '.np-icon img{object-fit:contain}' +
+    '.np-icon>div{border:0!important;background:transparent!important}' +
+    '@keyframes npSlideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}' +
+    '.np-drawer{animation:npSlideIn 0.22s ease-out}' +
+    '.np-drawer button{font:inherit}' +
+    '.np-search::placeholder{color:inherit;opacity:0.6}';
+
+  /* ------------------------------------------------------------- helpers */
+  // el('div', {style}, [children]) — style keys are CSS property names
+  function el(tag, style, attrs, kids) {
+    var n = document.createElement(tag);
+    if (style) for (var k in style) if (style[k] !== undefined && style[k] !== null) n.style.setProperty(k, style[k]);
+    if (attrs) for (var a in attrs) {
+      if (attrs[a] === undefined || attrs[a] === null || attrs[a] === false) continue;
+      if (a === 'text') n.textContent = attrs[a];
+      else if (a === 'html') n.innerHTML = attrs[a];
+      else if (a === 'onclick') n.addEventListener('click', attrs[a]);
+      else n.setAttribute(a, attrs[a]);
+    }
+    (kids || []).forEach(function(c){ if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function svgIcon(d, size, extra) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '>' + d + '</svg>';
+  }
+  // Heroicons (outline), the set the other games' rails use
+  var HERO = {
+    stats: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+    info: 'M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+    share: 'M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z',
+    merch: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z',
+    answers: 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z',
+    moon: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z',
+    sun: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z',
+    privacy: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    leaderboard: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z'
+  };
+  function hero(name) { return svgIcon('<path d="' + HERO[name] + '"/>', 20); }
+
+  function lsJson(key, dflt) { try { return JSON.parse(localStorage.getItem(key) || 'null') || dflt; } catch(e) { return dflt; } }
+  function utcToday() { return new Date().toISOString().substring(0, 10); }
+
+  /** lastPlayed keys dated today: {"crossnerdle": "2026-11-26"} (UTC), written by every game. */
+  function gamesPlayedToday() {
+    var lp = lsJson('lastPlayed', {}), out = [], today = utcToday();
+    for (var k in lp) if (lp[k] === today) out.push(k);
+    return out;
+  }
+  function matchesPlayed(g, keys) {
+    if (g.lastPlayedStartsWith) {
+      var prefix = g.gameMode === 'nanagrams' ? 'nanagram' : g.gameMode;
+      return keys.some(function(k){ return k.indexOf(prefix) === 0; });
+    }
+    return keys.indexOf(g.name) !== -1 || keys.indexOf(g.gameMode) !== -1;
+  }
+
+  /* ------------------------------------------------------------- config */
+  function loadJson(file) {
+    var cacheKey = 'nerdleverse-menu-' + file;
+    return fetch(CONFIG + file, { cache: 'no-cache' })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ try { sessionStorage.setItem(cacheKey, JSON.stringify(j)); } catch(e) {} return j; })
+      .catch(function(){
+        try { var c = sessionStorage.getItem(cacheKey); if (c) return JSON.parse(c); } catch(e) {}
+        return null;
+      });
+  }
+  var SAFE_FRAGMENT = /^[a-z0-9_-]+\.html$/i, FULL_DOCUMENT = /<!doctype|<html[\s>]|<body[\s>]/i;
+  function loadFragment(file) {
+    if (!SAFE_FRAGMENT.test(file)) return Promise.resolve(null);
+    return fetch(CONFIG + 'promos/' + file, { cache: 'no-cache' })
+      .then(function(r){ return r.ok ? r.text() : null; })
+      .then(function(t){ return t && !FULL_DOCUMENT.test(t) ? t : null; })
+      .catch(function(){ return null; });
+  }
+
+  // The last shipped sections[], only for a config without them (before version 8)
+  var BUNDLED_SECTIONS = [
+    { id: 'variants', title: 'Nerdle variants', sub: 'The same guessing game, shorter or longer, several boards at once, against the clock, or against another player',
+      games: ['classic','micro','mini','midi','maxi','speed','instant','bi','mini-bi','quad','octo','nerdduel'] },
+    { id: 'grids', title: 'Grids, crosswords and sudokus', sub: 'Familiar games but with a nerdleverse twist',
+      games: ['snerdle','crossnerdle','swapnumbers','shuffle','maffdoku','sudoku','corner','calc'] },
+    { id: 'number', title: 'More number games', games: ['targetsnumbers','decoy','connect','nanagrams','guesswhat','cup'] },
+    { id: 'word', title: 'Word games', games: ['twords','wordgpt','shufflewords','word-duel','redactle'] },
+    { id: 'arcade', title: 'Arcade', games: ['fruitnerdle','adder','digitdrop'] },
+    { id: 'geo', title: 'Maths, geography & science', games: ['mathlete','globle','metazooa'] }
+  ];
+
+  // Used when a game has no shortName / brandName / aliases in the config
+  var SHORT_NAMES = { targetsnumbers: 'targets', swapnumbers: '2d nerdle', nerdduel: 'nerd Duel', 'word-duel': 'word Duel',
+    wordgpt: 'word GPT', guesswhat: 'guess What?', digitdrop: 'digit Drop', nanagrams: 'nanagram', cup: 'nerdle Cup' };
+  var BRAND_NAMES = { 'word-duel': 'wordDuel', shufflewords: 'shuffleWords' };
+  var ALIASES = {
+    crossnerdle: ['cross math game online','math crossword','number crossword'],
+    targetsnumbers: ['target number game','digits game','countdown numbers'],
+    shuffle: ['shuffle number game','rearrange the equation'], shufflewords: ['word shuffle','rearrange letters'],
+    maffdoku: ['math sudoku','mathdoku','killer sudoku'], calc: ['calc sudoku','calcudoku'], corner: ['corner sudoku'],
+    swapnumbers: ['2d nerdle','two dimensional nerdle','grid nerdle'], octo: ['eight nerdles at once'],
+    quad: ['four nerdles at once'], bi: ['two nerdles at once'], instant: ['fast nerdle','quick game'],
+    speed: ['timed nerdle','against the clock'], nanagrams: ['number anagram'], twords: ['word game','wordle'],
+    classic: ['nerdle','the original','math wordle']
+  };
+  function brandName(g) { return g.brandName || BRAND_NAMES[g.id] || g.name; }
+  function shortName(g) { return g.shortName || SHORT_NAMES[g.id] || ''; }
+  function gameAliases(g) { return g.aliases || ALIASES[g.id] || []; }
+  var BREAK_AFTER = { crossnerdle: 'cross' };
+  function pillLabel(g) {
+    var label = shortName(g) || g.name, prefix = BREAK_AFTER[g.id];
+    if (prefix && label.toLowerCase().indexOf(prefix) === 0) label = label.slice(0, prefix.length) + '​' + label.slice(prefix.length);
+    return label;
+  }
+  function pillFontSize(label) {
+    var longest = label.split(/[\s​]+/).reduce(function(n, w){ return Math.max(n, w.length); }, 0);
+    return longest >= 11 ? 8.5 : longest >= 9 ? 9 : longest >= 8 ? 9.5 : 11.5;
+  }
+
+  /** Games the menu shows: future games dropped, the current game removed (classic always kept). */
+  function filterGames(games) {
+    var now = new Date();
+    return games.filter(function(g){
+      if (g.startDate && new Date(g.startDate) > now) return false;
+      if (g.id === 'classic') return true;
+      return g.gameMode !== GAME_ID;
+    });
+  }
+
+  /* ------------------------------------------------------------ For you */
+  // The win modal's rule (lib/gameAffinity.ts): a weighted draw over the source's row laid
+  // over the default row, seeded per UTC day so it changes daily, not on every open
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function(){
+      a = (a + 0x6d2b79f5) >>> 0; var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function daySeed(source) {
+    var today = utcToday(), key = 'winModalRecSeed_' + source + '_' + today;
+    try {
+      var got = parseInt(localStorage.getItem(key), 10);
+      if (!isNaN(got)) return got;
+      var seed = Math.floor(Math.random() * 1e9);
+      localStorage.setItem(key, String(seed));
+      return seed;
+    } catch(e) {
+      var sum = function(s){ return s.split('').reduce(function(n, c){ return n + c.charCodeAt(0); }, 0); };
+      return sum(today) * 31 + sum(source);
+    }
+  }
+  function pickForYou(table, games) {
+    if (!table || !table.default) return null;
+    var row = table.rows && table.rows[GAME_ID];
+    var weights = {}, k;
+    for (k in table.default) weights[k] = table.default[k];
+    if (row) for (k in row) weights[k] = row[k];
+    var played = gamesPlayedToday(), now = new Date(), pool = [], byId = {};
+    games.forEach(function(g){
+      var w = weights[g.id];
+      if (!w || w <= 0 || g.gameMode === GAME_ID || g.excludeFromWinModal || g.comingSoon) return;
+      if (g.startDate && new Date(g.startDate) > now) return;
+      if (matchesPlayed(g, played)) return;
+      byId[g.id] = g; pool.push({ id: g.id, weight: w });
+    });
+    if (!pool.length) return null;
+    var rng = mulberry32(daySeed(GAME_ID));
+    var total = pool.reduce(function(s, c){ return s + c.weight; }, 0), roll = rng() * total, pick = pool[pool.length - 1];
+    for (var i = 0; i < pool.length; i++) { roll -= pool[i].weight; if (roll <= 0) { pick = pool[i]; break; } }
+    return byId[pick.id] || null;
+  }
+
+  /** Promos use the banners' fields: active, start, end (ISO, UTC), games ("all" or ids). */
+  function promoLive(p) {
+    if (p.active === false) return false;
+    var now = Date.now();
+    if (p.start) { var s = new Date(p.start).getTime(); if (isNaN(s) || now < s) return false; }
+    if (p.end) { var e = new Date(p.end).getTime(); if (isNaN(e) || now > e) return false; }
+    if (p.games && p.games.length && p.games.indexOf('all') === -1 && p.games.indexOf(GAME_ID) === -1) return false;
+    return true;
+  }
+
+  /* ------------------------------------------------------------- search */
+  // Ranked, not filtered: name > short name > section > alias > description, and a
+  // match at the start of a word beats one buried inside it (searchMenu.ts)
+  var SPELLINGS = [[/colour/g,'color'],[/favourite/g,'favorite'],[/grey/g,'gray'],[/maths/g,'math'],
+    [/customise/g,'customize'],[/organise/g,'organize'],[/practise/g,'practice']];
+  function fold(t) { SPELLINGS.forEach(function(s){ t = t.replace(s[0], s[1]); }); return t; }
+  function squash(t) { return fold(t.toLowerCase()).replace(/[^a-z0-9]/g, ''); }
+  function words(t) { return fold(t.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase()).split(/[^a-z0-9]+/).filter(Boolean); }
+  function matcher(q) {
+    var qn = squash(q), qs = qn.length > 3 && qn.slice(-1) === 's' ? [qn, qn.slice(0, -1)] : [qn];
+    return {
+      startsWord: function(t){ return words(t).some(function(w){ return qs.some(function(v){ return w.indexOf(v) === 0; }); }); },
+      has: function(t){ return squash(t).indexOf(qn) !== -1; }
+    };
+  }
+  function scoreGame(g, q, section) {
+    var m = matcher(q), short = shortName(g), aliases = gameAliases(g).join(' ');
+    if (m.startsWord(g.name)) return 100;
+    if (short && m.startsWord(short)) return 90;
+    if (m.has(g.name)) return 80;
+    if (section && m.startsWord(section)) return 58;
+    if (aliases && m.startsWord(aliases)) return 50;
+    if (aliases && m.has(aliases)) return 35;
+    if (m.has(g.description || '')) return 20;
+    return 0;
+  }
+  function scoreLabel(q, label, aliases) {
+    var m = matcher(q), alias = (aliases || []).join(' ');
+    if (m.startsWord(label)) return 100;
+    if (m.has(label)) return 80;
+    if (alias && m.startsWord(alias)) return 55;
+    if (alias && m.has(alias)) return 35;
+    return 0;
+  }
+  function runSearch(query, games, sectionOf, spec, rail) {
+    var q = query.trim().toLowerCase();
+    var gameRes = games.filter(function(g){ return !g.comingSoon; })
+      .map(function(g, i){ return { g: g, i: i, score: scoreGame(g, q, sectionOf[g.id] || '') }; })
+      .filter(function(r){ return r.score > 0; })
+      .sort(function(a, b){ return b.score - a.score || a.i - b.i; }).slice(0, 12);
+    var levels = [];
+    spec.modes.forEach(function(md){
+      md.options.forEach(function(o){
+        var s = scoreLabel(q, o.label, [md.label, o.sub || ''].concat(o.aliases || []));
+        if (s > 0) levels.push({ score: s, option: o, mode: md.id, label: spec.gameLabel + ' — ' + o.label, sub: o.sub || '' });
+      });
+    });
+    levels.sort(function(a, b){ return b.score - a.score; });
+    levels = levels.slice(0, 4);
+    var menu = rail.map(function(item){
+      var s = scoreLabel(q, item.label, item.aliases), sub = '';
+      if (s > 0 && scoreLabel(q, item.label, []) === 0) {
+        var hit = (item.aliases || []).filter(function(a){ return scoreLabel(q, a, []) > 0; })[0];
+        if (hit) sub = hit.charAt(0).toUpperCase() + hit.slice(1);
+      }
+      return { item: item, score: s, sub: sub };
+    }).filter(function(r){ return r.score > 0; }).sort(function(a, b){ return b.score - a.score; }).slice(0, 4);
+    var top = function(rows){ return rows.reduce(function(n, r){ return Math.max(n, r.score); }, 0); };
+    var groups = [
+      { key: 'games', title: 'Games', score: top(gameRes) + 5, count: gameRes.length },
+      { key: 'levels', title: 'Levels', score: top(levels), count: levels.length },
+      { key: 'menu', title: 'Menu', score: top(menu), count: menu.length }
+    ].filter(function(g){ return g.count > 0; }).sort(function(a, b){ return b.score - a.score; });
+    return { games: gameRes, levels: levels, menu: menu, groups: groups, empty: !groups.length };
+  }
+
+  /* ----------------------------------------------------------- tracking */
+  // Events as menuTracking.ts. nerdleTrack is the shared nerdle-realtime.js (v14+);
+  // Mathlete's own copy predates it, so fall back to the page's gtag, which sends
+  // to both of Mathlete's GA properties like every other Mathlete event.
+  function send(name, params) {
+    try {
+      if (typeof window.nerdleTrack === 'function') window.nerdleTrack(name, params);
+      else if (window.gtag) window.gtag('event', name, params);
+    } catch(e) {}
+  }
+  function sendThen(name, params, then) {
+    var done = false, go = function(){ if (!done) { done = true; then(); } };
+    params.event_callback = go; params.event_timeout = 500;
+    send(name, params);
+    setTimeout(go, 500);
+  }
+  function q40(q) { return q && q.trim() ? q.trim().toLowerCase().slice(0, 40) : null; }
+  function createTracker() {
+    var openedAt = Date.now(), clicks = 0, searched = 0, ended = false;
+    var base = function(){ return { host_game: window.subdomain || GAME_ID, menu_design: 'd' }; };
+    var merge = function(a, b){ for (var k in b) a[k] = b[k]; return a; };
+    return {
+      open: function(levelsOpen){ send('menu_open', merge(base(), { levels_open: levelsOpen ? 1 : 0 })); },
+      searchedFor: function(){ searched = 1; },
+      dismiss: function(query){
+        if (ended) return; ended = true;
+        send('menu_dismiss', merge(base(), { dwell_ms: Date.now() - openedAt, clicks: clicks, searched: searched, query: q40(query) }));
+      },
+      click: function(o, then){
+        clicks++;
+        var p = merge(base(), { menu_area: o.area, item: o.item, slot: o.slot || null, destination: o.destination || null, query: q40(o.query) });
+        if (then) { ended = true; sendThen('menu_click', p, then); } else send('menu_click', p);
+      },
+      game: function(o, then){
+        var domain = 'unknown';
+        try { domain = new URL(o.url).hostname; } catch(e) {}
+        // A /go/ page fires its own outbound_partner_click
+        if (o.url.indexOf('https://www.nerdlegame.com/go/') !== 0) {
+          send('outbound_partner_click', { domain: domain, destination: o.url, source_page: 'game_menu:' + location.hostname, game_id: o.gameId });
+        }
+        this.click({ area: o.area, item: o.gameId, slot: o.slot, destination: o.url, query: o.query }, then);
+      },
+      level: function(o, then){ clicks++; sendThen('level_select', merge(base(), { level: o.level, mode: o.mode }), then); }
+    };
+  }
+
+  /* ------------------------------------------- Mathlete: levels and rail */
+  function info() {
+    try { return window.mathleteMenuInfo ? window.mathleteMenuInfo() : {}; } catch(e) { return {}; }
+  }
+  /** The levels are Mathlete's tabs: picking one presses the tab, so its lock and hint apply. */
+  var LEVEL_PAGE = { daily: 'daily', practice: 'play', train: 'practice', learn: 'learn' };
+  function levelSpec(inf) {
+    return {
+      gameLabel: 'mathlete',
+      modes: [{ id: 'mode', label: 'Mode', options: [
+        { id: 'daily', label: 'Daily', sub: inf.diffLabel ? inf.diffLabel.toLowerCase() : "today's",
+          status: inf.dailyDone ? 'won' : null,
+          aliases: ['daily challenge', 'today', 'challenge', 'puzzle of the day'] },
+        { id: 'practice', label: 'Practice', sub: 'free play', aliases: ['free play', 'play', 'unlimited', 'any time'] },
+        { id: 'train', label: 'Train', sub: inf.trainLocked ? 'after 2 games' : 'weak spots',
+          aliases: ['training', 'weak spots', 'weakness', 'drills', 'improve'] },
+        { id: 'learn', label: 'Learn', sub: 'step by step', aliases: ['lessons', 'levels', 'beginner', 'tutorial'] }
+      ] }]
+    };
+  }
+  function currentLevel() {
+    var p = document.querySelector('.page.active'), id = p ? p.id.replace('page-', '') : '';
+    for (var k in LEVEL_PAGE) if (LEVEL_PAGE[k] === id) return k;
+    return null;
+  }
+  function pressTab(page) {
+    var b = document.querySelector('.nav-btn[data-page="' + page + '"]');
+    if (b) b.click(); else if (window.showPage) window.showPage(page);
+  }
+
+  function railItems(inf, gameListQuery) {
+    var dark = isDark();
+    var items = [
+      { id: 'home', label: 'nerdle HQ', href: 'https://www.nerdlegame.com' + gameListQuery + '&v002',
+        aliases: ['home', 'nerdleverse', 'all games', 'hq', 'website', 'www', 'nerdle games'],
+        icon: '<img src="https://nerdlegame.com/logo192.png" alt="" aria-hidden="true" style="height:20px;width:20px">' },
+      { id: 'answers', label: "Today's answers", href: 'https://www.nerdlegame.com/answers.html', searchOnly: true,
+        aliases: ['answer', 'answers', 'solution', 'solutions', 'spoiler', 'what was the answer', 'give up', 'cheat'],
+        icon: hero('answers') }
+    ];
+    if (inf.played > 0) items.push({ id: 'stats', label: 'Statistics', icon: hero('stats'),
+      aliases: ['statistics', 'stats', 'my scores', 'history', 'results', 'points', 'streak'] });
+    items.push(
+      { id: 'leaderboard', label: 'Leaderboard', icon: hero('leaderboard'),
+        aliases: ['leaderboard', 'high scores', 'top scores', 'ranking', 'best'] },
+      { id: 'info', label: 'How to play', icon: hero('info'),
+        aliases: ['rules', 'instructions', 'help', 'how does this work', 'how it works'] },
+      { id: 'share', label: 'Share', icon: hero('share'), aliases: ['share my score', 'copy link', 'send'] },
+      { id: 'theme', label: dark ? 'Light mode' : 'Dark mode', icon: hero(dark ? 'sun' : 'moon'),
+        aliases: ['dark mode', 'light mode', 'dark theme', 'theme', 'colour', 'settings', 'night'] },
+      { id: 'merch', label: 'Merch etc', href: 'https://www.nerdlegame.com/index.html#merch', icon: hero('merch'),
+        aliases: ['shop', 'store', 't-shirt', 'tshirt', 'tshirts', 'tees', 'tee', 'books', 'book', 'mug', 'hoodie', 'gifts', 'buy', 'merchandise'] },
+      { id: 'privacy', label: 'Privacy policy', href: 'https://www.nerdlegame.com/privacy.html', icon: hero('privacy'),
+        aliases: ['privacy', 'cookies', 'data', 'gdpr'] }
+    );
+    return items;
+  }
+
+  function shareMathlete() {
     var url = 'https://www.nerdlegame.com/mathlete';
     var data = { title: 'Mathlete', text: 'Mental maths training by nerdle', url: url };
     try {
-      if (navigator.share) { navigator.share(data).catch(function(){}); }
-      else if (navigator.clipboard) { navigator.clipboard.writeText(url); }
-      else { window.prompt('Copy this link:', url); }
+      if (navigator.share) navigator.share(data).catch(function(){});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url);
+      else window.prompt('Copy this link:', url);
     } catch(e) {}
+  }
+  function doAction(id) {
+    if (id === 'stats') pressTab('history');
+    else if (id === 'leaderboard') pressTab('leaderboard');
+    else if (id === 'share') shareMathlete();
+    else if (id === 'theme') { if (window.toggleTheme) window.toggleTheme(); }
+    else if (id === 'info') {
+      pressTab('daily');
+      var r = document.getElementById('daily-rules');
+      if (r) { r.open = true; r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  }
+
+  /* ---------------------------------------------------------- the menu */
+  var root, state, P, tracker, refs, restore;
+
+  function withQuery(url, q) {
+    if (!q) return url;
+    return url.indexOf('?') === -1 ? url + q : url + '&' + q.replace(/^\?/, '');
+  }
+  function resolveAsset(u) {
+    if (!u) return '';
+    if (/^https?:\/\//.test(u)) return u.replace(/^https?:\/\/www\.nerdlegame\.com(?!\/assets\/)(\/|$)/, 'https://nerdlegame.com$1');
+    return 'https://nerdlegame.com' + (u.charAt(0) === '/' ? '' : '/') + u;
+  }
+
+  /** A game's icon: its image, or a generated letter tile (duel tiles show a plain letter here). */
+  function gameIcon(g, size) {
+    if (g.img && !g.tile) {
+      var src = resolveAsset(g.img);
+      if (g.framed) {
+        return el('div', { width: size + 'px', height: size + 'px', border: '1px solid black', 'border-radius': '6px', background: 'white',
+          display: 'flex', 'align-items': 'center', 'justify-content': 'center', overflow: 'hidden' }, null,
+          [el('img', { 'max-width': '86%', 'max-height': '86%', 'object-fit': 'contain' }, { src: src, alt: g.name })]);
+      }
+      return el('img', { height: size + 'px', width: 'auto', background: P.dark ? '#fff' : null,
+        'border-radius': P.dark ? '4px' : null, padding: P.dark ? '2px' : null }, { src: src, alt: g.name });
+    }
+    var glyph = (g.tile && g.tile.glyph) || (g.name || '?').charAt(0).toUpperCase();
+    var len = Array.from(glyph).length, emoji = /\p{Extended_Pictographic}/u.test(glyph);
+    var scale = (g.tile && g.tile.scale) || (emoji ? 0.72 : len > 1 ? 0.5 : 0.62);
+    return el('div', { width: size + 'px', height: size + 'px', border: '1px solid black', 'border-radius': '6px', background: 'white',
+      display: 'flex', 'align-items': 'center', 'justify-content': 'center', 'font-family': QUICKSAND, 'font-weight': 'bold',
+      'font-size': Math.round(size * scale) + 'px', 'line-height': '1', color: (g.tile && g.tile.color) || '#000' }, { text: glyph });
+  }
+  function iconBox(g, box, size) {
+    return el('span', { width: box + 'px', height: box + 'px' }, { 'class': 'np-icon' }, [gameIcon(g, size)]);
+  }
+
+  function openMenu() {
+    if (root) return;
+    // Mid-game the hamburger routes through the Quit confirm: a game can't be lost by accident
+    if (document.documentElement.classList.contains('playing')) { if (window.askQuit) window.askQuit(); return; }
+    if (!document.querySelector('style[data-menu-css]')) {
+      document.head.appendChild(el('style', null, { 'data-menu-css': '1', text: MENU_CSS }));
+    }
+    P = isDark() ? DARK : LIGHT;
+    var inf = info();
+    var gameListQuery = '?gp=' + gamesPlayedToday().join(',') + '&st=';
+    state = { config: null, affinity: null, promos: null, promoHtml: {}, query: '', railOpen: false,
+      inf: inf, spec: levelSpec(inf), selected: currentLevel(), gameListQuery: gameListQuery,
+      rail: railItems(inf, gameListQuery) };
+    tracker = createTracker();
+    tracker.open(true);
+
+    // The game behind must not scroll: freeze the page, restore its own overflow exactly
+    var els = [document.documentElement, document.body];
+    var before = els.map(function(e){ return e.style.overflow; });
+    els.forEach(function(e){ e.style.overflow = 'hidden'; });
+    restore = function(){ els.forEach(function(e, i){ e.style.overflow = before[i]; }); };
+
+    build();
+    document.addEventListener('keydown', onKey);
+
+    loadJson('nerdleverse-games.json').then(function(c){ if (!state) return; state.config = c || { games: [] }; state.failed = !c; renderPane(); });
+    loadJson('affinity.json').then(function(a){ if (!state) return; state.affinity = a; renderPane(); });
+    loadJson('menu-promos.json').then(function(c){
+      if (!state) return;
+      state.promos = c && c.promos ? c.promos : [];
+      state.promos.filter(function(p){ return p.featured && p.htmlFile && promoLive(p); }).forEach(function(p){
+        if (state.promoHtml.hasOwnProperty(p.htmlFile)) return;
+        state.promoHtml[p.htmlFile] = undefined;
+        loadFragment(p.htmlFile).then(function(h){ if (!state) return; state.promoHtml[p.htmlFile] = h; renderPane(); });
+      });
+      renderPane();
+    });
+  }
+
+  function onKey(e) { if (e.key === 'Escape') closeMenu(); }
+  /** Closing without leaving the page: x, backdrop, Escape, or an in-app item. */
+  function closeMenu() {
+    if (!root) return;
+    tracker.dismiss(state.query);
+    teardown();
+  }
+  function teardown() {
+    document.removeEventListener('keydown', onKey);
+    if (restore) restore();
+    if (root && root.parentNode) root.parentNode.removeChild(root);
+    root = null; state = null;
+  }
+
+  function pickGame(g, slot, area) {
+    var url = withQuery(g.url, state.gameListQuery);
+    tracker.game({ gameId: g.id, url: url, slot: slot || null, area: area || 'games', query: state.query }, function(){ location.href = url; });
+  }
+  function pickPromo(p) {
+    var url = withQuery(p.url, state.gameListQuery);
+    tracker.game({ gameId: p.id, url: url, slot: 'promo', area: 'games', query: state.query }, function(){ location.href = url; });
+  }
+  function pickLevel(option, mode) {
+    tracker.level({ level: option.id, mode: mode }, function(){
+      closeMenu();
+      pressTab(LEVEL_PAGE[option.id]);
+    });
+  }
+  function pickItem(item, area) {
+    if (item.href) {
+      var href = item.href;
+      tracker.click({ area: area, item: item.id, destination: href, query: state.query }, function(){ location.href = href; });
+      return;
+    }
+    tracker.click({ area: area, item: item.id, query: state.query });
     closeMenu();
-  };
-
-  function glyphChar(g){
-    if (g.tile && g.tile.glyph) return g.tile.glyph;
-    return (g.name || '?').trim().charAt(0).toUpperCase();
-  }
-  function glyphBox(g){
-    var d = document.createElement('span');
-    d.className = 'menu-game-glyph';
-    d.textContent = glyphChar(g);
-    return d;
-  }
-  function tile(g){
-    var a = document.createElement('a');
-    a.className = 'menu-game'; a.href = g.url;
-    var icon;
-    if (g.img){
-      icon = document.createElement('img');
-      icon.src = g.img; icon.alt = ''; icon.loading = 'lazy';
-      // Broken/missing icon → fall back to a glyph box rather than a blank gap.
-      icon.onerror = function(){ if (icon.parentNode === a) a.replaceChild(glyphBox(g), icon); };
-    } else {
-      icon = glyphBox(g);  // games that ship a tile glyph instead of an image (e.g. wordGPT)
-    }
-    var name = document.createElement('span');
-    name.className = 'menu-game-name'; name.textContent = g.name;
-    a.appendChild(icon); a.appendChild(name);
-    return a;
+    doAction(item.id);
   }
 
-  function renderGames(cfg){
-    if (!host || !cfg || !cfg.games) return;
-    host.innerHTML = '';
+  function build() {
+    refs = {};
+    root = el('div', { position: 'fixed', inset: '0', background: P.overlay, 'z-index': '99999', display: 'flex' },
+      { id: 'nv-menu' });
+    root.addEventListener('click', closeMenu);
+    var drawer = el('div', { width: 'min(390px, 100vw)', height: '100%', background: P.surface, color: P.text, display: 'flex',
+      'flex-direction': 'column', 'font-family': 'Barlow, system-ui, sans-serif', 'box-shadow': '2px 0 18px rgba(0,0,0,0.25)' },
+      { 'class': 'np-drawer', role: 'dialog', 'aria-label': 'Menu' });
+    drawer.addEventListener('click', function(e){ e.stopPropagation(); });
+
+    // header: one row, plus the level panel as a second row beneath it
+    var header = el('div', { padding: '11px 14px', 'border-bottom': '1px solid ' + P.line, 'flex-shrink': '0' });
+    var row = el('div', { display: 'flex', 'align-items': 'center', gap: '10px' });
+    // Left: the brand, the same on every game, going where the rail's nerdle HQ goes
+    var home = state.rail.filter(function(i){ return i.id === 'home'; })[0];
+    var brand = el('a', { 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '19px', color: P.ink, 'flex-shrink': '0',
+      'text-decoration': 'none', cursor: 'pointer' }, { href: home.href, 'aria-label': home.label, title: home.label, text: 'nerdle' });
+    brand.addEventListener('click', function(e){ e.preventDefault(); pickItem(home, 'header'); });
+    row.appendChild(brand);
+    refs.gameLabel = el('span', { display: 'flex', 'align-items': 'center', gap: '6px', 'margin-left': 'auto', 'flex-shrink': '0',
+      transform: 'translateY(2px)', 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '13.5px', color: P.text, 'white-space': 'nowrap' });
+    row.appendChild(refs.gameLabel);
+    row.appendChild(el('button', { border: '0', background: 'transparent', 'font-size': '22px', 'line-height': '1', color: P.faint,
+      cursor: 'pointer', 'flex-shrink': '0', 'padding-left': '4px' }, { type: 'button', 'aria-label': 'Close menu', html: '&#215;', onclick: closeMenu }));
+    header.appendChild(row);
+    refs.levels = el('div');
+    header.appendChild(refs.levels);
+    drawer.appendChild(header);
+    renderLevels();
+
+    var body = el('div', { 'flex-grow': '1', 'min-height': '0', display: 'flex' });
+    refs.rail = el('div');
+    body.appendChild(refs.rail);
+
+    // games pane: search, For you, the second card, the sections
+    var paneWrap = el('div', { 'flex-grow': '1', 'min-width': '0', position: 'relative', display: 'flex' });
+    var pane = el('div', { 'flex-grow': '1', 'min-width': '0', 'overflow-y': 'auto', 'overscroll-behavior': 'contain',
+      padding: '11px 12px 30px', display: 'flex', 'flex-direction': 'column', gap: '13px' });
+    refs.pane = pane;
+    var search = el('div', { display: 'flex', 'align-items': 'center', gap: '8px', border: '1.5px solid ' + P.line, background: P.card,
+      'border-radius': '9px', padding: '8px 11px', 'flex-shrink': '0' }, { html: svgIcon('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>', 16, ' style="color:' + P.faint + ';flex-shrink:0"') });
+    var input = el('input', { border: '0', outline: 'none', background: 'transparent', color: P.text, 'font-size': '13px', width: '100%',
+      'font-family': 'inherit' }, { placeholder: 'Search — name or type of puzzle', 'aria-label': 'Search games', 'class': 'np-search' });
+    var clear = el('button', { border: '0', background: 'transparent', color: P.faint, cursor: 'pointer', display: 'none' },
+      { type: 'button', 'aria-label': 'Clear search', html: '&#215;' });
+    input.addEventListener('input', function(){
+      state.query = input.value;
+      if (input.value.trim()) tracker.searchedFor();
+      clear.style.display = input.value ? '' : 'none';
+      renderPane();
+    });
+    clear.addEventListener('click', function(){ input.value = ''; state.query = ''; clear.style.display = 'none'; renderPane(); input.focus(); });
+    search.appendChild(input); search.appendChild(clear);
+    pane.appendChild(search);
+    refs.content = el('div', { display: 'flex', 'flex-direction': 'column', gap: '13px' });
+    pane.appendChild(refs.content);
+    // The fade says "keep scrolling", so it goes at the bottom and when everything fits
+    refs.fade = el('div', { position: 'absolute', left: '0', right: '0', bottom: '0', height: '36px', 'pointer-events': 'none',
+      background: 'linear-gradient(to top, ' + P.surface + ' 22%, rgba(' + P.surfaceRgb + ', 0) 100%)', display: 'none' }, { 'aria-hidden': 'true' });
+    pane.addEventListener('scroll', measure);
+    paneWrap.appendChild(pane); paneWrap.appendChild(refs.fade);
+    body.appendChild(paneWrap);
+    drawer.appendChild(body);
+    root.appendChild(drawer);
+    document.body.appendChild(root);
+    renderRail();
+    renderPane();
+  }
+
+  function measure() {
+    var p = refs && refs.pane;
+    if (!p) return;
+    refs.fade.style.display = p.scrollTop + p.clientHeight >= p.scrollHeight - 8 ? 'none' : '';
+  }
+
+  /** Every level on show at once: one row of full-size options, the current tab highlighted. */
+  function renderLevels() {
+    var opts = state.spec.modes[0].options, mode = state.spec.modes[0].id;
+    var grid = el('div', { display: 'grid', 'grid-template-columns': 'repeat(' + opts.length + ', minmax(0, 1fr))', 'column-gap': '4px',
+      'row-gap': '4px', 'align-items': 'center', 'margin-top': '9px', 'padding-top': '9px', 'border-top': '1px solid ' + P.line });
+    opts.forEach(function(o){
+      var on = state.selected === o.id;
+      var b = el('button', { 'min-width': '0', height: '44px', padding: '0 6px', 'border-radius': '10px',
+        border: '1.5px solid ' + (on ? P.ink : P.optionBorder), background: on ? P.inkSoftBg : P.card, cursor: 'pointer',
+        'line-height': '1.15', 'white-space': 'nowrap', overflow: 'hidden', position: 'relative' },
+        { type: 'button', title: o.sub || o.label, 'aria-pressed': on ? 'true' : 'false' });
+      if (o.status) b.appendChild(el('span', { position: 'absolute', top: '1px', right: '2px', width: '12px', height: '12px', 'border-radius': '999px',
+        background: '#22C55E', color: '#fff', 'font-size': '9px', 'line-height': '12px', 'font-weight': '700', 'text-align': 'center' },
+        { 'aria-label': "today's done", text: '✓' }));
+      b.appendChild(el('div', { 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '13px', color: on ? P.ink : P.text }, { text: o.label }));
+      if (o.sub) b.appendChild(el('div', { 'font-size': '9.5px', color: P.subtle, overflow: 'hidden', 'text-overflow': 'ellipsis' }, { text: o.sub }));
+      b.addEventListener('click', function(){ state.selected = o.id; renderLevels(); pickLevel(o, mode); });
+      grid.appendChild(b);
+    });
+    refs.levels.innerHTML = '';
+    refs.levels.appendChild(grid);
+  }
+
+  function renderRail() {
+    var open = state.railOpen;
+    var rail = el('div', { width: (open ? 168 : 54) + 'px', 'flex-shrink': '0', 'border-right': '1px solid ' + P.line, background: P.rail,
+      padding: '6px 0', display: 'flex', 'flex-direction': 'column', 'align-items': open ? 'stretch' : 'center', 'overflow-y': 'auto',
+      'overscroll-behavior': 'contain', transition: 'width 140ms ease' });
+    var toggle = el('button', { display: 'flex', 'align-items': 'center', 'justify-content': open ? 'flex-start' : 'center', gap: '10px',
+      width: open ? '100%' : '44px', height: '40px', 'flex-shrink': '0', padding: open ? '0 12px' : '0', 'margin-bottom': '8px', border: '0',
+      'border-bottom': '1px solid ' + P.line, background: 'transparent', color: P.ink, cursor: 'pointer' },
+      { type: 'button', 'aria-label': open ? 'Collapse menu' : 'Expand menu', 'aria-expanded': open ? 'true' : 'false',
+        html: svgIcon('<path d="M9 6l6 6-6 6"/>', 20, open ? ' style="transform:rotate(180deg)"' : '') +
+          (open ? '<span style="font-family:' + QUICKSAND.replace(/'/g, '&#39;') + ';font-weight:700;font-size:13px">Less</span>' : '') });
+    toggle.addEventListener('click', function(){
+      tracker.click({ area: 'rail_toggle', item: state.railOpen ? 'collapse' : 'expand' });
+      state.railOpen = !state.railOpen;
+      renderRail(); renderPane();
+    });
+    rail.appendChild(toggle);
+    state.rail.filter(function(i){ return !i.searchOnly; }).forEach(function(item){
+      var b = el('button', { display: 'flex', 'align-items': 'center', gap: '10px', width: open ? '100%' : '44px', height: '44px', 'flex-shrink': '0',
+        padding: open ? '0 12px' : '0', 'justify-content': open ? 'flex-start' : 'center', border: '0', background: 'transparent',
+        color: P.muted, cursor: 'pointer' }, { type: 'button', 'aria-label': item.label, title: item.label });
+      b.appendChild(el('span', { display: 'flex', 'flex-shrink': '0' }, { html: item.icon }));
+      if (open) b.appendChild(el('span', { 'font-family': QUICKSAND, 'font-weight': '600', 'font-size': '13px', color: P.text,
+        'white-space': 'nowrap' }, { text: item.label }));
+      b.addEventListener('click', function(){ pickItem(item, 'rail'); });
+      rail.appendChild(b);
+    });
+    if (refs.rail.parentNode) refs.rail.parentNode.replaceChild(rail, refs.rail);
+    refs.rail = rail;
+  }
+
+  function renderPane() {
+    if (!state || !refs) return;
+    var c = refs.content, cfg = state.config;
+    c.innerHTML = '';
+    var all = cfg ? cfg.games || [] : [];
+    var games = filterGames(all);
+    var current = all.filter(function(g){ return g.id === GAME_ID; })[0];
+    // Which game this is, right of the header
+    refs.gameLabel.innerHTML = '';
+    if (current) { refs.gameLabel.appendChild(iconBox(current, 20, 20)); refs.gameLabel.appendChild(document.createTextNode(current.name)); }
+
+    // The current game keeps its place in the sections (marked, not hidden)
+    var sectionGames = current && games.indexOf(current) === -1 ? games.concat([current]) : games;
     var byId = {};
-    cfg.games.forEach(function(g){ byId[g.id] = g; });
-    var groups = (cfg.groups && cfg.groups.length) ? cfg.groups : null;
-    if (groups){
-      groups.forEach(function(grp){
-        var games = (grp.games || []).map(function(id){ return byId[id]; }).filter(Boolean);
-        if (!games.length) return;
-        var t = document.createElement('div'); t.className = 'menu-group-title'; t.textContent = grp.title;
-        var grid = document.createElement('div'); grid.className = 'menu-games';
-        games.forEach(function(g){ grid.appendChild(tile(g)); });
-        host.appendChild(t); host.appendChild(grid);
+    sectionGames.forEach(function(g){ byId[g.id] = g; });
+    var defs = cfg && cfg.sections && cfg.sections.length ? cfg.sections : BUNDLED_SECTIONS;
+    var sections = cfg ? defs.map(function(s){
+      return { def: s, games: (s.games || []).map(function(id){ return byId[id]; }).filter(Boolean) };
+    }).filter(function(s){ return s.games.length; }) : [];
+    var sectionOf = {};
+    sections.forEach(function(s){ s.games.forEach(function(g){ sectionOf[g.id] = s.def.title; }); });
+    var played = gamesPlayedToday();
+
+    var ROW = { display: 'flex', 'align-items': 'center', gap: '10px', padding: '7px 8px', border: '1px solid ' + P.cardBorder,
+      'border-radius': '10px', background: P.card, color: P.text, cursor: 'pointer', 'text-align': 'left', width: '100%' };
+    var rowTitle = function(t){ return el('span', { display: 'block', 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '13.5px' }, { text: t }); };
+    var rowSub = function(t){ return t ? el('span', { display: 'block', 'font-size': '11px', color: P.muted }, { text: t }) : null; };
+    var rowIcon = function(html){ return el('span', { display: 'flex', width: '28px', 'justify-content': 'center', 'flex-shrink': '0', color: P.muted }, { html: html }); };
+
+    if (state.query.trim()) {
+      var res = runSearch(state.query, games.filter(function(g){ return g.id !== GAME_ID; }), sectionOf, state.spec, state.rail);
+      if (res.empty) c.appendChild(el('div', { 'font-size': '12.5px', color: P.subtle },
+        { text: 'Nothing matches that. Try “sudoku”, “word”, “practice” or “dark mode”.' }));
+      res.groups.forEach(function(group){
+        var box = el('div');
+        box.appendChild(el('div', { 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '10px', 'letter-spacing': '0.07em',
+          'text-transform': 'uppercase', color: P.resultHeading }, { text: group.title }));
+        var list = el('div', { display: 'flex', 'flex-direction': 'column', gap: '6px', 'margin-top': '6px' });
+        if (group.key === 'games') res.games.forEach(function(r){
+          list.appendChild(el('button', ROW, { type: 'button', onclick: function(){ pickGame(r.g, 'search', 'search'); } },
+            [iconBox(r.g, 28, 26), el('span', { 'min-width': '0' }, null, [rowTitle(brandName(r.g)), rowSub(r.g.description)])]));
+        });
+        if (group.key === 'levels') res.levels.forEach(function(r){
+          list.appendChild(el('button', ROW, { type: 'button', onclick: function(){ state.selected = r.option.id; pickLevel(r.option, r.mode); } },
+            [rowIcon(svgIcon('<path d="M4 20V14"/><path d="M10 20V9"/><path d="M16 20V4"/>', 18)),
+             el('span', { 'min-width': '0' }, null, [rowTitle(r.label), rowSub(r.sub)])]));
+        });
+        if (group.key === 'menu') res.menu.forEach(function(r){
+          list.appendChild(el('button', ROW, { type: 'button', onclick: function(){ pickItem(r.item, 'search'); } },
+            [rowIcon(r.item.icon), el('span', { 'min-width': '0' }, null,
+              [rowTitle(r.item.label), rowSub(r.sub || (r.item.href ? 'on www.nerdlegame.com' : ''))])]));
+        });
+        box.appendChild(list);
+        c.appendChild(box);
       });
-    } else {
-      var grid = document.createElement('div'); grid.className = 'menu-games';
-      cfg.games.forEach(function(g){ grid.appendChild(tile(g)); });
-      host.appendChild(grid);
+      setTimeout(measure, 0);
+      return;
     }
-    gamesRendered = true;
-  }
 
-  function loadGames(){
-    try { var c = sessionStorage.getItem(CACHE_KEY); if (c) renderGames(JSON.parse(c)); } catch(e){}
-    fetch(GAMES_URL, { cache: 'no-cache' })
-      .then(function(r){ if (!r.ok) throw new Error('bad status'); return r.json(); })
-      .then(function(cfg){ try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(cfg)); } catch(e){} renderGames(cfg); })
-      .catch(function(){
-        if (!gamesRendered && host) {
-          host.innerHTML = '<a class="menu-item" href="https://www.nerdlegame.com">More nerdle games at nerdlegame.com →</a>';
+    if (state.failed && !all.length) {
+      c.appendChild(el('a', { 'font-size': '13px', color: P.ink, 'font-family': QUICKSAND, 'font-weight': '700' },
+        { href: 'https://www.nerdlegame.com', text: 'More nerdle games at nerdlegame.com →' }));
+      setTimeout(measure, 0);
+      return;
+    }
+
+    var forYou = cfg ? pickForYou(state.affinity, games.filter(function(g){ return g.id !== GAME_ID; })) : null;
+    if (forYou) {
+      var fy = el('button', { border: '1.5px solid ' + P.ink, 'border-radius': '10px', padding: '9px 11px', background: P.inkSoftBg,
+        color: P.text, cursor: 'pointer', 'text-align': 'left', 'flex-shrink': '0' }, { type: 'button', onclick: function(){ pickGame(forYou, 'for_you'); } });
+      fy.appendChild(el('div', { 'font-family': QUICKSAND, 'font-size': '9px', 'font-weight': '700', 'letter-spacing': '0.08em', color: P.ink },
+        { text: state.railOpen ? 'FOR YOU' : 'FOR YOU · BECAUSE YOU PLAY ' + (current ? current.name : 'MATHLETE').toUpperCase() }));
+      fy.appendChild(el('div', { display: 'flex', 'align-items': 'center', gap: '9px', 'margin-top': '6px' }, null, [
+        iconBox(forYou, 32, 32),
+        el('span', { 'flex-grow': '1', 'min-width': '0' }, null, [
+          el('span', { display: 'block', 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '14px' }, { text: brandName(forYou) }),
+          el('span', { display: 'block', 'font-size': '11px', color: P.muted }, { text: forYou.description || '' })
+        ])
+      ]));
+      c.appendChild(fy);
+    }
+
+    // The card under For you: a live featured promo, else classic; held until promos settle
+    var second = null;
+    if (cfg && state.promos !== null) {
+      var cands = state.promos.filter(function(p){ return p.featured && promoLive(p); }), waiting = false;
+      for (var i = 0; i < cands.length && !second && !waiting; i++) {
+        var p = cands[i];
+        if (p.htmlFile) {
+          var h = state.promoHtml[p.htmlFile];
+          if (h === undefined) { waiting = true; break; }
+          if (h === null) continue;
         }
-      });
+        var asGame = all.filter(function(g){ return g.id === p.id; })[0];
+        if (p.id !== GAME_ID && !(asGame && matchesPlayed(asGame, played)) && !(forYou && forYou.id === p.id)) second = { promo: p };
+      }
+      var classic = byId.classic;
+      if (!second && !waiting && classic && !matchesPlayed(classic, played) && !(forYou && forYou.id === 'classic')) second = { game: classic };
+    }
+    if (second && second.promo && second.promo.htmlFile) {
+      var pr = second.promo;
+      var card = el('button', { display: 'block', 'flex-shrink': '0', padding: '0', 'border-radius': '10px', border: '1.5px solid ' + P.line,
+        overflow: 'hidden', background: pr.backgroundColor || P.card, color: P.text, cursor: 'pointer', 'text-align': 'center' },
+        { type: 'button', 'aria-label': pr.name, onclick: function(){ pickPromo(pr); } });
+      card.appendChild(el('span', { display: 'block', 'pointer-events': 'none' }, { html: state.promoHtml[pr.htmlFile] || '' }));
+      c.appendChild(card);
+    } else if (second) {
+      var isPromo = !!second.promo, g2 = isPromo ? null : second.game, p2 = second.promo;
+      var iconGame = isPromo ? { name: p2.name, img: p2.img, tile: p2.img ? null : { glyph: p2.glyph, color: p2.color } } : g2;
+      c.appendChild(el('button', { display: 'flex', 'align-items': 'center', gap: '10px', border: '1.5px solid ' + P.line, 'border-radius': '10px',
+        padding: '9px 11px', background: P.card, color: P.text, cursor: 'pointer', 'text-align': 'left', 'flex-shrink': '0' },
+        { type: 'button', onclick: function(){ if (isPromo) pickPromo(p2); else pickGame(g2, 'classic'); } }, [
+          iconBox(iconGame, 34, 34),
+          el('span', { 'min-width': '0' }, null, [
+            el('span', { display: 'block', 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '15px' }, { text: isPromo ? p2.name : 'classic nerdle' }),
+            el('span', { display: 'block', 'font-size': '11px', color: P.muted }, { text: isPromo ? (p2.sub || '') : (g2.description || '') })
+          ])
+        ]));
+    }
+
+    sections.forEach(function(s, si){
+      var colour = (P.dark ? FAMILY_DARK : FAMILY_LIGHT)[si % 2];
+      var box = el('div', { 'flex-shrink': '0' });
+      box.appendChild(el('div', { 'font-family': QUICKSAND, 'font-weight': '700', 'font-size': '13.5px', 'letter-spacing': '-0.005em', color: P.heading },
+        { text: s.def.title }));
+      if (s.def.sub && !state.railOpen) box.appendChild(el('div', { 'font-size': '11px', color: P.subtle, 'margin-top': '1px', 'line-height': '1.35' },
+        { text: s.def.sub }));
+      var grid = el('div', { display: 'grid', 'grid-template-columns': state.railOpen ? 'repeat(auto-fill, minmax(40px, 1fr))' : 'repeat(3, minmax(0, 1fr))',
+        gap: '7px', 'margin-top': '8px' });
+      s.games.forEach(function(g){ grid.appendChild(pill(g, colour, played)); });
+      box.appendChild(grid);
+      c.appendChild(box);
+    });
+    if (!cfg) c.appendChild(el('div', { 'font-size': '12px', color: P.faint }, { text: 'Loading games…' }));
+    setTimeout(measure, 0);
   }
 
-  overlay = document.getElementById('menu-overlay');
-  panel   = document.getElementById('menu-panel');
-  host    = document.getElementById('menu-games-host');
-  if (overlay) overlay.addEventListener('click', closeMenu);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+  function pill(g, colour, played) {
+    var isCurrent = g.id === GAME_ID, compact = state.railOpen, soon = !!g.comingSoon;
+    var b = el('button', { position: 'relative', display: 'flex', 'align-items': 'center', gap: '6px', height: '40px', 'min-width': '0',
+      'justify-content': compact ? 'center' : 'flex-start', padding: compact ? '0' : '4px 7px 4px 5px', 'border-radius': '12px',
+      background: colour.tint, border: '1px solid ' + colour.border,
+      // The game being played: the outline doubles without changing the pill's size
+      'box-shadow': isCurrent ? 'inset 0 0 0 1px ' + colour.border : null,
+      cursor: soon ? 'default' : 'pointer', opacity: soon ? '0.5' : '1', 'text-align': 'left', color: P.text },
+      { type: 'button', title: g.description || g.name, 'aria-current': isCurrent ? 'page' : null });
+    b.appendChild(iconBox(g, 28, 26));
+    if (!compact) {
+      var label = pillLabel(g);
+      b.appendChild(el('span', { 'font-family': QUICKSAND, 'font-weight': '600', 'font-size': pillFontSize(label) + 'px', 'line-height': '1.15',
+        display: '-webkit-box', '-webkit-box-orient': 'vertical', '-webkit-line-clamp': '2', overflow: 'hidden', 'min-width': '0' }, { text: label }));
+    }
+    if (matchesPlayed(g, played)) b.appendChild(el('span', { position: 'absolute', top: '-5px', right: '-5px', width: '15px', height: '15px',
+      'border-radius': '999px', background: '#22C55E', color: '#fff', 'font-size': '10px', 'line-height': '15px', 'text-align': 'center',
+      'font-weight': 'bold' }, { 'aria-label': 'played today', text: '✓' }));
+    // Tapping the game you are on closes the menu: a dismiss, not a game click
+    b.addEventListener('click', function(){ if (isCurrent) closeMenu(); else if (!soon) pickGame(g, null, 'games'); });
+    return b;
+  }
+
+  window.openMenu = openMenu;
+  window.closeMenu = closeMenu;
 })();
 </script>
 </body>
