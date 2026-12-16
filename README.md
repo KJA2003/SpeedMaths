@@ -281,11 +281,12 @@ warnings (Nov and Dec 2026). Autovacuum reuses the freed space, so no `vacuum fu
 is needed. Check it in the SQL editor with `select * from cron.job_run_details order by
 start_time desc limit 5;`; stop it with `select cron.unschedule('trim-question-log');`.
 
-**Rows older than 21 days are deleted whether or not they were archived.** To keep
-newer answers, run `python supabase_archive.py --copy` (from nerdle-analysis-bot; it
-checks every day's count against Supabase) at least every three weeks. Planned instead:
-a Supabase Edge Function that writes answers straight to BigQuery, so Postgres no
-longer stores them.
+**Rows older than 21 days are deleted whether or not they were archived.** That is
+deliberate (decided 16 Dec 2026): Supabase holds the last three weeks as live data, and
+the BigQuery archive (1.74M answers, 3 Jul to 15 Dec 2026) is the long-term history.
+Nobody was querying the archive, so it is not topped up routinely. To add more, run
+`python supabase_archive.py --copy` (from nerdle-analysis-bot; it checks every day's
+count against Supabase), which picks up whatever is still inside the 21 days.
 
 > Note: `correct = false` is logged on the first *backspace* (a hesitation /
 > self-correction), not a wrong submission — the game only advances on a correct
