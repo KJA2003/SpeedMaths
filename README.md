@@ -270,15 +270,22 @@ dropped that day (they were barely used); only `question_log_pkey` and
 
 **Archive.** The full history is in BigQuery,
 `nerdle-ga-to-bigquery.nerdlegame.mathlete_question_log` (same columns, partitioned by
-`created_at`), copied by `nerdle-analysis-bot/supabase_archive.py`. Supabase keeps only
-recent rows: on 2 Nov 2026 everything before 1 Oct was deleted and the table vacuumed
-(70 MB; database 83 MB). The app never reads `question_log`, so trimming changes nothing
-for players. It grows ~2.8 MB/day, so untrimmed it would fill around late March 2027.
-Routine, every month or two:
-1. `python supabase_archive.py --copy` (from nerdle-analysis-bot; checks every day's
-   count against Supabase)
-2. in the SQL editor: `delete from question_log where created_at < '<1st of last month>';`
-3. then on its own: `vacuum full question_log;`
+`created_at`), copied by `nerdle-analysis-bot/supabase_archive.py`, complete to
+15 Dec 2026. The app never reads `question_log`, so trimming changes nothing for players.
+
+**Nightly trim (since 16 Dec 2026).** A pg_cron job in Supabase, `trim-question-log`,
+runs at 03:15 UTC: `delete from public.question_log where created_at < now() - interval
+'21 days'`. It keeps the table at ~21 days (~110–130 MB at ~24k answers/day), small
+enough to stay in Postgres's memory, which is what stopped the free plan's Disk IO
+warnings (Nov and Dec 2026). Autovacuum reuses the freed space, so no `vacuum full`
+is needed. Check it in the SQL editor with `select * from cron.job_run_details order by
+start_time desc limit 5;`; stop it with `select cron.unschedule('trim-question-log');`.
+
+**Rows older than 21 days are deleted whether or not they were archived.** To keep
+newer answers, run `python supabase_archive.py --copy` (from nerdle-analysis-bot; it
+checks every day's count against Supabase) at least every three weeks. Planned instead:
+a Supabase Edge Function that writes answers straight to BigQuery, so Postgres no
+longer stores them.
 
 > Note: `correct = false` is logged on the first *backspace* (a hesitation /
 > self-correction), not a wrong submission — the game only advances on a correct
